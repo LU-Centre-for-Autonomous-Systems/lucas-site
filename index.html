@@ -145,6 +145,9 @@ h1{font-family:'Archivo',sans-serif;font-size:clamp(38px,5.4vw,64px);font-weight
 .pub a:hover .pub-t{color:#4C1D95;text-decoration:underline}
 .pub-m{display:block;font-size:13.5px;color:#5f5768;margin-top:5px}
 .pub-v{display:block;font-size:13px;color:#4C1D95;font-weight:600;margin-top:3px}
+.pub.has-page > a{padding-bottom:4px}
+.pub-page{display:inline-block;margin-bottom:17px;font-size:13px;line-height:1.3;font-weight:600;color:#4C1D95}
+.pub-page:hover{text-decoration:underline}
 .pub.hidden{display:none}
 .news-item.hidden{display:none}
 
@@ -556,7 +559,8 @@ section,.news-item{scroll-margin-top:100px}
       <button class="fbtn" data-pfilter="dir:info">Information gathering</button>
     </div>
     <ul class="pub-list" id="pub-list">
-      <li class="pub" data-dir="info" data-year="2026" data-sel="1"><a href="https://doi.org/10.1109/tro.2026.3752250" target="_blank" rel="noopener"><span class="pub-t">XIT: Exploration and Exploitation Informed Trees for Active Gas Distribution Mapping in Unknown Environments</span><span class="pub-m">Mal Fazliu, Matthew Coombes, Sen Wang, Cunjia Liu</span><span class="pub-v">IEEE Transactions on Robotics &middot; 2026</span></a></li>
+      <li class="pub" data-dir="info" data-year="2026" data-sel="1" data-page="https://malfazliu.github.io/xit/"><a href="https://doi.org/10.1109/tro.2026.3752250" target="_blank" rel="noopener"><span class="pub-t">XIT: Exploration and Exploitation Informed Trees for Active Gas Distribution Mapping in Unknown Environments</span><span class="pub-m">Mal Fazliu, Matthew Coombes, Sen Wang, Cunjia Liu</span><span class="pub-v">IEEE Transactions on Robotics &middot; 2026</span></a></li>
+      <li class="pub" data-dir="info" data-year="2026"><a href="https://doi.org/10.1109/lra.2026.3746133" target="_blank" rel="noopener"><span class="pub-t">VibeIT: Variable-Resolution Virtual Map Guided Belief-Space Informed Tree Search for ASV Exploration</span><span class="pub-m">Ye Li, Mal Fazliu, Yewei Huang, Alberto Quattrini Li, Brendan Englot, Cunjia Liu, Yuanchang Liu</span><span class="pub-v">IEEE Robotics and Automation Letters &middot; 2026</span></a></li>
       <li class="pub" data-dir="est" data-year="2026"><a href="https://doi.org/10.1109/icra57385.2026.11697037" target="_blank" rel="noopener"><span class="pub-t">An HMDP-MPC Decision-making Framework with Adaptive Safety Margins and Hysteresis for Autonomous Driving</span><span class="pub-m">Siyuan Li, Chengyuan Liu, Wen-Hua Chen</span><span class="pub-v">IEEE International Conference on Robotics and Automation (ICRA) &middot; 2026</span></a></li>
       <li class="pub" data-dir="control" data-year="2026"><a href="https://doi.org/10.1109/icac70325.2026.11712419" target="_blank" rel="noopener"><span class="pub-t">Robust Adaptive Control for Robotic Manipulators with Kinematic and Dynamic Uncertainties</span><span class="pub-m">Zhongshuo Liu, Liang Sun, Jingjing Jiang</span><span class="pub-v">International Conference on Automation and Computing (ICAC) &middot; 2026</span></a></li>
       <li class="pub" data-dir="perc" data-year="2026"><a href="https://doi.org/10.1109/icac70325.2026.11712435" target="_blank" rel="noopener"><span class="pub-t">Depth Refinement with Sparse Geometry for Agricultural and Forest Scenes</span><span class="pub-m">Zhipeng Zhong, Shuoyuan Xu, Matthew Coombes, Cunjia Liu</span><span class="pub-v">International Conference on Automation and Computing (ICAC) &middot; 2026</span></a></li>
@@ -710,6 +714,13 @@ document.querySelectorAll('#team .fbtn').forEach(b=>{
   });
 });
 
+// Optional project page per paper: <li class="pub" data-page="URL"> gets a 'Project page' link under the entry.
+document.querySelectorAll('#pub-list .pub[data-page]').forEach(p=>{
+  const a = document.createElement('a');
+  a.className = 'pub-page'; a.href = p.dataset.page; a.target = '_blank'; a.rel = 'noopener';
+  a.textContent = 'Project page →';
+  p.classList.add('has-page'); p.appendChild(a);
+});
 const pubState = { filter: 'all', expanded: false };
 const PUB_LIMIT = 8;
 function applyPubs(){
